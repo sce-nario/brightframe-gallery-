@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us - BrightFrame Gallery</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    body {
+      background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 500px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      padding: 32px 24px;
+    }
+    h1 {
+      text-align: center;
+      background: linear-gradient(90deg, #ff6a00, #ee0979);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    label {
+      display: block;
+      margin: 16px 0 6px;
+      font-weight: 600;
+      color: #ee0979;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #eee;
+      margin-bottom: 10px;
+      font-size: 1rem;
+      background: #f9f9f9;
+      transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus {
+      border-color: #ee0979;
+      outline: none;
+    }
+    button[type="submit"] {
+      background: linear-gradient(90deg, #36d1dc, #5b86e5);
+      color: #fff;
+      border: none;
+      padding: 12px 0;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+      box-shadow: 0 2px 8px rgba(54,209,220,0.12);
+      transition: background 0.2s;
+    }
+    button[type="submit"]:hover {
+      background: linear-gradient(90deg, #5b86e5, #36d1dc);
+    }
+    #formFeedback .error {
+      color: #fff;
+      background: #ee0979;
+      padding: 8px;
+      border-radius: 6px;
+      margin-top: 10px;
+      text-align: center;
+    }
+    #formFeedback .success {
+      color: #fff;
+      background: #36d1dc;
+      padding: 8px;
+      border-radius: 6px;
+      margin-top: 10px;
+      text-align: center;
+    }
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      color: #888;
+    }
+    a {
+      color: #36d1dc;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Contact Us</h1>
+      <p>We'd love to hear from you! Fill out the form below.</p>
+    </header>
+    <main>
+      <form id="contactForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required />
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required />
+        <label for="subject">Subject:</label>
+        <input type="text" id="subject" name="subject" />
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" required></textarea>
+        <button type="submit">Send</button>
+      </form>
+      <div id="formFeedback"></div>
+    </main>
+    <footer>
+      <p><a href="../index.html">Back to Gallery</a></p>
+    </footer>
+  </div>
+  <script src="scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BrightFrame Photo Gallery - Stunning Images & Categories</title>
+  <meta name="description" content="BrightFrame Photo Gallery: Explore stunning nature, animals, and architecture images in a vibrant, modern layout. Responsive, fast, and beautiful!" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32px 0 16px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .logo {
+      font-size: 2.5rem;
+      background: linear-gradient(90deg, #ff6a00, #ee0979);
+      border-radius: 50%;
+      padding: 10px;
+      box-shadow: 0 2px 8px rgba(255,106,0,0.12);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .title {
+      font-size: 2.5rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #36d1dc, #5b86e5, #ee0979);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 8px rgba(54,209,220,0.12), 0 1px 0 #fff;
+      margin-bottom: 4px;
+      text-align: left;
+    }
+    .subtitle {
+      font-size: 1rem;
+      color: #ff9a9e;
+      font-style: italic;
+      margin-top: 2px;
+    }
+    nav {
+      display: flex;
+      gap: 16px;
+    }
+    .btn {
+      background: linear-gradient(90deg, #36d1dc, #5b86e5);
+      color: #fff;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(54,209,220,0.12);
+      transition: background 0.2s, transform 0.2s;
+      outline: none;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn:hover {
+      background: linear-gradient(90deg, #5b86e5, #36d1dc);
+      transform: translateY(-2px) scale(1.04);
+    }
+    .btn.ghost {
+      background: #fff;
+      color: #36d1dc;
+      border: 2px solid #36d1dc;
+      box-shadow: none;
+    }
+    .btn.ghost:hover {
+      background: #36d1dc;
+      color: #fff;
+    }
+    .hero {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 32px;
+      margin-top: 24px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .hero-left {
+      flex: 1 1 400px;
+      min-width: 320px;
+    }
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ff6a00, #ee0979);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    p {
+      font-size: 1.1rem;
+      color: #444;
+      background: linear-gradient(90deg, #12c2e9, #c471ed, #f64f59);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+      margin-bottom: 18px;
+    }
+    .filters {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .chip {
+      background: #fff;
+      color: #36d1dc;
+      border: 2px solid #36d1dc;
+      border-radius: 20px;
+      padding: 8px 22px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      outline: none;
+    }
+    .chip.active, .chip:hover {
+      background: linear-gradient(90deg, #36d1dc, #5b86e5);
+      color: #fff;
+      border-color: #5b86e5;
+    }
+    .hero-right {
+      min-width:220px; text-align:right;
+    }
+    .featured-box {
+      background:linear-gradient(180deg,#ff9a9e,#fad0c4);
+      padding:12px;
+      border-radius:10px;
+      color:#222;
+      box-shadow: 0 2px 8px rgba(255,154,158,0.12);
+      font-size: 1.1rem;
+    }
+    .featured-box div {
+      font-weight:700;
+      margin-bottom: 6px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 6px 32px rgba(54,209,220,0.13), 0 2px 0 #eee;
+      padding: 22px 22px 16px 22px;
+      transition: box-shadow 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      border: 6px solid #f6d365;
+      outline: 2px solid #fff;
+      outline-offset: -8px;
+    }
+    .card:hover {
+      box-shadow: 0 12px 40px rgba(54,209,220,0.22), 0 3px 0 #36d1dc;
+      transform: translateY(-6px) scale(1.04);
+      z-index: 2;
+      border-color: #36d1dc;
+    }
+    .card img {
+      width: 100%;
+      max-width: 220px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(54,209,220,0.16);
+      border: 4px solid #fff;
+      background: #fafafa;
+      margin-bottom: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover img {
+      border-color: #36d1dc;
+      box-shadow: 0 8px 32px rgba(54,209,220,0.22);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="logo">🌸</div>
+        <div>
+          <div class="title">BrightFrame</div>
+          <div class="subtitle">Curated photo gallery</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="btn" onclick="scrollToGallery()">Gallery</button>
+  <a href="contact/index.html" class="btn ghost">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-left">
+        <h1>✨ Beautiful Photos, Colorful Headings, Faster Performance ✨</h1>
+        <p>Enjoy a bright and modern gallery with vivid headings and colorful writings</p>
+
+        <div class="filters" role="tablist" aria-label="Filter gallery">
+          <button class="chip active" data-cat="all">All</button>
+          <button class="chip" data-cat="nature">Nature</button>
+          <button class="chip" data-cat="animals">Animals</button>
+          <button class="chip" data-cat="architecture">Architecture</button>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="featured-box" style="background: linear-gradient(120deg, #ff9a9e 0%, #fad0c4 100%); padding: 20px 24px; border-radius: 16px; color: #222; box-shadow: 0 4px 24px rgba(255,154,158,0.15); font-size: 1.15rem; display: flex; flex-direction: column; align-items: flex-start; gap: 8px;">
+          <div style="font-weight:900; font-size:1.3rem; letter-spacing:1px; background: linear-gradient(90deg, #36d1dc, #ee0979); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">🌟 Featured</div>
+          <div style="font-size:1.05rem; color:#444;">A selection of our most colorful frames</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <main>
+      <section id="gallery" aria-live="polite">
+        <div class="gallery">
+
+          <!-- NATURE (10 images) -->
+          <article class="card" data-cat="nature">
+            <img src="https://picsum.photos/id/1018/600/400" alt="Green Mountain">
+            <div class="meta"><h3>Green Mountain</h3><p>Nature • 2025</p></div>
+          </article>
+          <article class="card" data-cat="nature">
+            <img src="https://picsum.photos/id/1015/600/400" alt="Mountain">
+            <div class="meta"><h3>Mountain</h3><p>Nature • 2025</p></div>
+          </article>
+          <article class="card" data-cat="nature">
+            <img src="Saved Pictures - Copy/photo8.jpg.webp" alt="Waterfall">
+            <div class="meta"><h3>Waterfall</h3><p>Nature • 2025</p></div>
+          </article>
+          <article class="card" data-cat="nature">
+            <img src="https://picsum.photos/id/1016/600/400" alt="Valley">
+            <div class="meta"><h3>Valley</h3><p>Nature • 2025</p></div>
+          </article>
+          <article class="card" data-cat="nature">
+            <img src="https://picsum.photos/id/1022/600/400" alt="Green Sky">
+            <div class="meta"><h3>Green Sky</h3><p>Nature • 2025</p></div>
+          </article>
+          <article class="card" data-cat="nature">
+            <img src="https://picsum.photos/id/1024/600/400" alt="Vulture">
+            <div class="meta"><h3>Vulture</h3><p>Nature • 2025</p></div>
+          </article>
+          <article class="card" data-cat="nature">
+            <img src="Saved Pictures - Copy/photo1.jpg (2).jpg" alt="Canyon">
+            <div class="meta"><h3>Canyon</h3><p>Nature • 2025</p></div>
+          </article>
+          <article class="card" data-cat="nature">
+            <img src="Saved Pictures - Copy/photo7.jpg.webp" alt="Meadow">
+            <div class="meta"><h3>Meadow</h3><p>Nature • 2025</p></div>
+          </article>
+          <article class="card" data-cat="nature">
+            <img src="https://picsum.photos/id/1040/600/400" alt="Rainforest">
+            <div class="meta"><h3>Rainforest</h3><p>Nature • 2025</p></div>
+          </article>
+          <article class="card" data-cat="nature">
+            <img src="https://picsum.photos/id/1041/600/400" alt="Waves">
+            <div class="meta"><h3>Waves</h3><p>Nature • 2025</p></div>
+          </article>
+
+          <!-- ANIMALS (10 images) -->
+          <article class="card" data-cat="animals">
+            <img src="https://picsum.photos/id/237/600/400" alt="Dog">
+            <div class="meta"><h3>Dog</h3><p>Animals • 2025</p></div>
+          </article>
+          <article class="card" data-cat="animals">
+            <img src="https://picsum.photos/id/433/600/400" alt="Grizzly Bear">
+            <div class="meta"><h3>Grizzly Bear</h3><p>Animals • 2025</p></div>
+          </article>
+          <article class="card" data-cat="animals">
+            <img src="https://picsum.photos/id/1062/600/400" alt="Pug">
+            <div class="meta"><h3>Pug</h3><p>Animals • 2025</p></div>
+          </article>
+          <article class="card" data-cat="animals">
+            <img src="https://picsum.photos/id/219/600/400" alt="Leopard">
+            <div class="meta"><h3>Leopard</h3><p>Animals • 2025</p></div>
+          </article>
+          <article class="card" data-cat="animals">
+            <img src="https://picsum.photos/id/593/600/400" alt="Tiger">
+            <div class="meta"><h3>Tiger</h3><p>Animals • 2025</p></div>
+          </article>
+          <article class="card" data-cat="animals">
+            <img src="Saved Pictures - Copy/photo2.jpg.webp" alt="Rabbit">
+            <div class="meta"><h3>Rabbit</h3><p>Animals • 2025</p></div>
+          </article>
+          
+<article class="card" data-cat="animals">
+  <img src="Saved Pictures - Copy/photo3.jpg.webp" alt="Sheep">
+  <div class="meta"><h3>Sheep</h3><p>Animals • 2025</p></div>
+</article>
+
+
+<article class="card" data-cat="animals">
+  <img src="Saved Pictures - Copy/photo4.jpg.webp" alt="Parrot">
+  <div class="meta"><h3>Parrot</h3><p>Animals • 2025</p></div>
+</article>
+
+
+<article class="card" data-cat="animals">
+  <img src="Saved Pictures - copy/photo5.jpg.webp" alt="Horse">
+  <div class="meta"><h3>Horse</h3><p>Animals • 2025</p></div>
+</article>
+
+          </article>
+          <article class="card" data-cat="animals">
+            <img src="Saved Pictures - Copy/photo6.jpg.webp" alt="OrcaS">
+            <div class="meta"><h3>Orca</h3><p>Animals • 2025</p></div>
+          </article>
+
+          <!-- ARCHITECTURE (10 images) -->
+          <article class="card" data-cat="architecture">
+            <img src="Saved Pictures - Copy/photo10.jpg.webp" alt="Bridge">
+            <div class="meta"><h3>Bridge</h3><p>Architecture • 2025</p></div>
+          </article>
+          <article class="card" data-cat="architecture">
+            <img src="Saved Pictures - Copy/photo11.jpg.webp" alt="Building">
+            <div class="meta"><h3>Building</h3><p>Architecture • 2025</p></div>
+          </article>
+          <article class="card" data-cat="architecture">
+            <img src="Saved Pictures - Copy/photo9.jpg.webp" alt="Tower">
+            <div class="meta"><h3>Tower</h3><p>Architecture • 2025</p></div>
+          </article>
+          <article class="card" data-cat="architecture">
+            <img src="https://picsum.photos/id/1031/600/400" alt="Monument">
+            <div class="meta"><h3>Monument</h3><p>Architecture • 2025</p></div>
+          </article>
+          <article class="card" data-cat="architecture">
+            <img src="Saved Pictures - Copy/photo12.jpg.jpg" alt="Cathedral">
+            <div class="meta"><h3>Cathedral</h3><p>Architecture • 2025</p></div>
+          </article>
+          <article class="card" data-cat="architecture">
+            <img src="Saved Pictures - Copy/photo14.jpg.webp" alt="Castle">
+            <div class="meta"><h3>Castle</h3><p>Architecture • 2025</p></div>
+          </article>
+          <article class="card" data-cat="architecture">
+            <img src="Saved Pictures - Copy/photo13.jpg.webp" alt="Palace">
+            <div class="meta"><h3>Palace</h3><p>Architecture • 2025</p></div>
+          </article>
+          <article class="card" data-cat="architecture">
+            <img src="Saved Pictures - Copy/photo15.jpg.webp" alt="Temple">
+            <div class="meta"><h3>Temple</h3><p>Architecture • 2025</p></div>
+          </article>
+          <article class="card" data-cat="architecture">
+            <img src="https://picsum.photos/id/1058/600/400" alt="Football Pitch">
+            <div class="meta"><h3>Football Pitch</h3><p>Architecture • 2025</p></div>
+          </article>
+          <article class="card" data-cat="architecture">
+            <img src="Saved Pictures - Copy/photo17.jpg.jpg" alt="Pagoda">
+            <div class="meta"><h3>Pagoda</h3><p>Architecture • 2025</p></div>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+      <button class="close" onclick="closeLightbox()">✕</button>
+      <div class="panel">
+        <img id="lightbox-img" src="" alt="" />
+        <div class="caption">
+          <strong id="lightbox-title"></strong>
+          <div id="lightbox-desc"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      © <span id="year"></span> BrightFrame • Built with ❤️ and 🌈 Colors
+    </footer>
+
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
